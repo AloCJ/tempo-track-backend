@@ -1,19 +1,11 @@
-# Comments are provided throughout this file to help you get started.
-# If you need more help, visit the Docker Compose reference guide at
-# https://docs.docker.com/go/compose-spec-reference/
 
-# Here the instructions define your application as a service called "app".
-# This service is built from the Dockerfile in the current directory.
-# You can add other services your application may depend on here, such as a
-# database or a cache. For examples, see the Awesome Compose repository:
-# https://github.com/docker/awesome-compose
 services:
   db:
     image: mysql:8.0
     restart: always
     environment:
-      - MYSQL_ROOT_PASSWORD=26301830Pc
-      - MYSQL_DATABASE=asistencias_control
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
     volumes:
       - ./mysql_data:/var/lib/mysql
     ports:
@@ -22,13 +14,13 @@ services:
   app:
     build:
       context: .
+    restart: always
     environment:
-      PORT: 3000
-      JWT_SECRET: okOWvCnmiymeuf3fux9fqRcoiqlcx46v
-      JWT_EXP: 24h
-      DATABASE_URL: mysql://root:26301830Pc@db:3306/asistencias_control
+      PORT: 3001
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXP: ${JWT_EXP}
+      DATABASE_URL: ${DATABASE_URL}
     depends_on:
       - db
     ports:
-      - "3000:3000"
-
+      - "3001:3001"

@@ -1,98 +1,142 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Tempo Track – Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+API REST para un sistema de control de asistencia de empleados, desarrollado con **NestJS, TypeScript, Prisma ORM y MySQL**. Permite gestionar empleados, horarios, dispositivos de registro, asistencias, incidencias y estadísticas.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Tecnologías
 
-## Description
+- **NestJS 11** – Framework backend.
+- **TypeScript** – Lenguaje de programación.
+- **Prisma ORM 6** – Acceso y gestión de datos.
+- **MySQL 8** – Base de datos relacional.
+- **Passport y JWT** – Autenticación.
+- **bcrypt** – Hash de contraseñas.
+- **Swagger** – Documentación de la API.
+- **Docker y Docker Compose** – Contenerización del entorno.
+- **Cloudinary y Multer** – Gestión y carga de imágenes.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Funcionalidades
 
-## Project setup
+- **Autenticación y usuarios:** registro, inicio y cierre de sesión, consulta y actualización de usuarios y cambio de contraseña.
+- **Empleados:** registro, consulta, actualización y eliminación de empleados, además de asignación de horarios.
+- **Control de asistencia:** registro de eventos de asistencia y consulta de registros del día.
+- **Dispositivos:** registro, validación, búsqueda y desactivación de dispositivos.
+- **Horarios:** administración de conjuntos de horarios y sus detalles.
+- **Reglas de asistencia:** creación, consulta, actualización y eliminación de reglas globales.
+- **Incidencias:** gestión de ausencias y consulta por empleado o estado.
+- **Estadísticas:** consultas individuales, generales y estadísticas avanzadas de asistencia, incluyendo registros puntuales, anticipados, tardíos y ausencias.
+
+## Estructura del proyecto
+
+Los módulos principales se encuentran organizados dentro de `src/modules`:
+
+| Módulo | Responsabilidad |
+|---|---|
+| `auth` | Autenticación |
+| `users` | Gestión de usuarios |
+| `employee` | Gestión de empleados |
+| `attendance` | Registro de asistencia |
+| `attendance-stats` | Estadísticas |
+| `device` | Administración de dispositivos |
+| `schedule` | Horarios y detalles |
+| `rules` | Reglas de asistencia |
+| `absence` | Gestión de ausencias |
+
+También cuenta con componentes compartidos para base de datos, decoradores e interceptores.
+
+## API REST
+
+La API utiliza el prefijo de ruta correspondiente a cada módulo.
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| POST | `/auth/login` | Iniciar sesión |
+| POST | `/auth/register` | Registrar usuario |
+| POST | `/auth/logout` | Cerrar sesión |
+| GET | `/users` | Consultar usuarios |
+| GET | `/users/me` | Consultar perfil |
+| POST | `/employees/create` | Registrar empleado |
+| GET | `/employees` | Consultar empleados |
+| GET | `/employees/:matricula` | Consultar empleado por matrícula |
+| GET | `/attendance/today` | Consultar asistencia del día |
+| POST | `/attendance/event/:employeeId` | Registrar evento de asistencia |
+| GET | `/devices` | Consultar dispositivos |
+| POST | `/devices` | Registrar dispositivo |
+| GET | `/schedule-sets` | Consultar horarios |
+| POST | `/schedule-sets/create` | Crear horario |
+| GET | `/rules/global` | Consultar reglas globales |
+| GET | `/absences` | Consultar ausencias |
+| POST | `/absences` | Registrar ausencia |
+| GET | `/attendance-stats/employee` | Consultar estadísticas por empleado |
+| GET | `/attendance-stats/company` | Consultar estadísticas generales |
+
+La documentación completa de rutas, parámetros y esquemas está disponible mediante Swagger.
+
+## Instalación y ejecución
+
+### Requisitos
+
+- Node.js
+- Docker Desktop y Docker Compose
+- Git
+
+### 1. Clonar el repositorio
 
 ```bash
-$ npm install
+git clone https://github.com/AloCJ/tempo-track-backend.git
+cd tempo-track-backend
 ```
 
-## Compile and run the project
+### 2. Configurar variables de entorno
+
+Crear un archivo `.env` en la raíz del proyecto con las siguientes variables:
+
+```env
+MYSQL_ROOT_PASSWORD=tu_contrasena
+MYSQL_DATABASE=asistencias_control
+JWT_SECRET=tu_clave_secreta
+JWT_EXP=24h
+DATABASE_URL=mysql://root:tu_contrasena@db:3306/asistencias_control
+```
+
+Los valores de conexión deben corresponder a la configuración de MySQL. No compartir ni subir el archivo `.env` al repositorio.
+
+### 3. Levantar los contenedores
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+docker compose up -d --build
 ```
 
-## Run tests
+### 4. Ejecutar las migraciones
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+docker compose exec app npx prisma migrate deploy
 ```
 
-## Deployment
+### 5. Consultar la API
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+Una vez iniciada la aplicación:
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+- API: `http://localhost:3001`
+- Swagger: `http://localhost:3001/api`
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+## Scripts disponibles
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+| Comando | Descripción |
+|---|---|
+| `npm run start` | Iniciar la aplicación |
+| `npm run start:dev` | Ejecutar en modo desarrollo |
+| `npm run start:debug` | Ejecutar en modo depuración |
+| `npm run start:prod` | Ejecutar versión compilada |
+| `npm run build` | Compilar el proyecto |
+| `npm run migrate` | Aplicar migraciones pendientes |
+| `npm run test` | Ejecutar pruebas |
+| `npm run test:e2e` | Ejecutar pruebas end-to-end |
+| `npm run test:cov` | Generar reporte de cobertura |
 
-## Resources
+## Integración
 
-Check out a few resources that may come in handy when working with NestJS:
+Este backend forma parte de **Tempo Track** y se comunica mediante una API REST con el frontend desarrollado en Next.js y React.
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+---
 
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+**Proyecto académico de desarrollo de software.**
