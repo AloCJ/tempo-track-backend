@@ -43,6 +43,18 @@ Los módulos principales se encuentran organizados dentro de `src/modules`:
 
 También cuenta con componentes compartidos para base de datos, decoradores e interceptores.
 
+## Arquitectura
+
+El backend está desarrollado siguiendo una **arquitectura hexagonal (Ports and Adapters) con enfoque modular**, separando las responsabilidades y favoreciendo el mantenimiento y la escalabilidad del sistema.
+
+Cada módulo encapsula su propia lógica y se organiza en capas:
+
+- **Domain:** contiene las entidades, interfaces de repositorios y tipos propios del dominio.
+- **Application:** concentra los casos de uso y la lógica de aplicación.
+- **Infrastructure:** implementa los adaptadores, controladores REST, repositorios y servicios externos.
+
+Esta organización permite mantener separada la lógica de negocio de los mecanismos de entrada, persistencia y comunicación con otros servicios.
+
 ## API REST
 
 La API utiliza el prefijo de ruta correspondiente a cada módulo.
