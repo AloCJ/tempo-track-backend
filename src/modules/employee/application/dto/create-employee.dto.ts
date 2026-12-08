@@ -1,0 +1,24 @@
+import { IsString, IsOptional, IsBoolean } from 'class-validator';
+
+export class CreateEmployeeDto {
+  @IsString()
+  name: string;
+
+  @IsString()
+  last_name: string;
+
+  @IsString()
+  matricula: string;
+
+  @IsString()
+  phone: string;
+
+  @IsString()
+  facial_vector: number[];
+
+  @IsOptional()
+  URL_photo: string | null;
+
+  @IsBoolean()
+  active: boolean;
+}
