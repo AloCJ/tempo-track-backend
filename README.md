@@ -168,6 +168,18 @@ La autenticación utiliza Passport y JWT para validar las credenciales y control
 
 Después de iniciar sesión correctamente, el backend genera un token JWT y lo establece en una cookie con las opciones de seguridad configuradas en la aplicación.
 
+## Arquitectura
+
+El backend está desarrollado siguiendo una **arquitectura hexagonal (Ports and Adapters) con enfoque modular**, separando las responsabilidades y favoreciendo el mantenimiento y la escalabilidad del sistema.
+
+Cada módulo encapsula su propia lógica y se organiza en capas:
+
+- **Domain:** contiene las entidades, interfaces de repositorios y tipos propios del dominio.
+- **Application:** concentra los casos de uso y la lógica de aplicación.
+- **Infrastructure:** implementa los adaptadores, controladores REST, repositorios y servicios externos.
+
+Esta organización permite mantener separada la lógica de negocio de los mecanismos de entrada, persistencia y comunicación con otros servicios.
+
 ## API REST
 
 La comunicación entre el frontend y el backend se realiza mediante endpoints REST, utilizando solicitudes HTTP y respuestas en formato JSON.
