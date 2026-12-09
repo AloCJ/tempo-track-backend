@@ -5,5 +5,5 @@ export type CreateEmployeeInput = {
   phone: string;
   facial_vector: number[] | null | string;
   URL_photo: string | null;
-  active: boolean;
+  active?: boolean;
 };

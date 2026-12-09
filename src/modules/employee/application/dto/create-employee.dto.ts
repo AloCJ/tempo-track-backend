@@ -20,5 +20,5 @@ export class CreateEmployeeDto {
   URL_photo: string | null;
 
   @IsBoolean()
-  active: boolean;
+  active?: boolean;
 }
